@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-One Medical Equipment L.L.C — Precision Medical Technology, Elevated Patient Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F172A;
+    --ink-2:#122036;
+    --primary:#0369A1;
+    --primary-bright:#38BDF8;
+    --teal:#0D9488;
+    --teal-bright:#2DD4BF;
+    --slate-50:#F8FAFC;
+    --slate-100:#E2E8F0;
+    --slate-300:#94A3B8;
+    --emerald:#10B981;
+    --line: rgba(226,232,240,0.10);
+    --disp: 'Plus Jakarta Sans', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--slate-100);
+    font-family:var(--body);
+    line-height:1.5;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.045) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+  @media (max-width:720px){ .wrap{padding:0 20px;} }
+
+  /* --- Top utility bar --- */
+  .topbar{
+    background:#08121F;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.02em;
+    color:var(--slate-300);
+  }
+  .topbar .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:9px; padding-bottom:9px; gap:16px; flex-wrap:wrap;
+  }
+  .topbar .lead{color:var(--teal-bright); font-weight:500;}
+  .topbar .right{display:flex; gap:22px; flex-wrap:wrap;}
+  .pulse-dot{
+    display:inline-block; width:6px; height:6px; border-radius:50%;
+    background:var(--emerald); margin-right:6px;
+    box-shadow:0 0 0 0 rgba(16,185,129,.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(16,185,129,.55);}
+    70%{box-shadow:0 0 0 6px rgba(16,185,129,0);}
+    100%{box-shadow:0 0 0 0 rgba(16,185,129,0);}
+  }
+
+  /* --- Nav --- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,23,42,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px;}
+  .brand{display:flex; align-items:center; gap:11px;}
+  .brand-mark{
+    width:38px; height:38px; border-radius:9px;
+    background:linear-gradient(135deg, var(--primary), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--disp); font-weight:800; font-size:15px; color:#fff;
+    position:relative; overflow:hidden;
+  }
+  .brand-mark::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  }
+  .brand-name{font-family:var(--disp); font-weight:700; font-size:17px; letter-spacing:.01em; color:#fff;}
+  .brand-name span{color:var(--primary-bright);}
+  .navlinks{display:flex; gap:34px; font-size:13.5px; font-weight:500; color:var(--slate-300);}
+  .navlinks a{transition:color .15s;}
+  .navlinks a:hover{color:var(--teal-bright);}
+  .cta-btn{
+    background:var(--primary); color:#fff; font-weight:600; font-size:13.5px;
+    padding:10px 20px; border-radius:8px; border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 8px 20px -8px rgba(3,105,161,.6);
+    transition:background .15s, transform .15s;
+  }
+  .cta-btn:hover{background:#0480c9; transform:translateY(-1px);}
+  @media (max-width:900px){ .navlinks{display:none;} }
+
+  /* --- ECG signature divider --- */
+  .ecg-divider{width:100%; height:46px; overflow:hidden; opacity:.9;}
+  .ecg-divider svg{width:200%; height:100%; animation:ecg-scroll 9s linear infinite;}
+  @keyframes ecg-scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){
+    .ecg-divider svg{animation:none;}
+    .pulse-dot{animation:none;}
+  }
+
+  /* --- Hero --- */
+  .hero{padding:88px 0 64px;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;}
+  @media (max-width:980px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(3,105,161,.12); border:1px solid rgba(56,189,248,.25);
+    color:var(--primary-bright); font-family:var(--mono); font-size:11.5px;
+    font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+    padding:7px 13px; border-radius:100px; margin-bottom:22px;
+  }
+  h1{
+    font-family:var(--disp); font-weight:800; letter-spacing:-.02em;
+    font-size:clamp(34px, 4.6vw, 54px); line-height:1.06; color:#fff; margin-bottom:22px;
+  }
+  h1 .accent{
+    background:linear-gradient(90deg, var(--primary-bright), var(--teal-bright));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{color:var(--slate-300); font-size:16.5px; max-width:520px; margin-bottom:32px;}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--primary); color:#fff; font-weight:600; font-size:14.5px;
+    padding:14px 26px; border-radius:10px; box-shadow:0 10px 24px -10px rgba(3,105,161,.65);
+    transition:transform .15s, background .15s;
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:#0480c9;}
+  .btn-secondary{
+    background:transparent; color:var(--slate-100); font-weight:600; font-size:14.5px;
+    padding:14px 26px; border-radius:10px; border:1px solid var(--line);
+    transition:border-color .15s, background .15s;
+  }
+  .btn-secondary:hover{border-color:var(--teal-bright); background:rgba(13,148,136,.08);}
+
+  /* Stat strip */
+  .stat-strip{
+    margin-top:56px; border-top:1px solid var(--line); padding-top:26px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  @media (max-width:640px){ .stat-strip{grid-template-columns:1fr;} }
+  .stat-strip .num{font-family:var(--disp); font-weight:800; font-size:22px; color:#fff;}
+  .stat-strip .lbl{font-size:12.5px; color:var(--slate-300); margin-top:3px;}
+
+  /* Featured device card */
+  .device-card{
+    background:linear-gradient(165deg, var(--ink-2), #0A1526);
+    border:1px solid var(--line); border-radius:18px; padding:30px;
+    position:relative; box-shadow:0 30px 60px -30px rgba(0,0,0,.6);
+  }
+  .device-tag{
+    position:absolute; top:-12px; right:22px; background:var(--teal);
+    color:#052E2A; font-family:var(--mono); font-weight:600; font-size:10.5px;
+    letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:100px;
+  }
+  .device-kicker{font-family:var(--mono); font-size:11px; color:var(--slate-300); letter-spacing:.05em; text-transform:uppercase; margin-bottom:8px;}
+  .device-card h3{font-family:var(--disp); font-size:21px; font-weight:700; color:#fff; margin-bottom:8px;}
+  .device-card p{color:var(--slate-300); font-size:13.5px; margin-bottom:22px;}
+  .spec-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px;}
+  .spec-grid div{
+    background:rgba(148,163,184,.06); border:1px solid var(--line);
+    border-radius:9px; padding:11px 12px; font-size:12.5px; font-weight:500; color:var(--slate-100);
+  }
+  .spec-grid div::before{content:"✓ "; color:var(--emerald);}
+  .device-btn{
+    display:block; width:100%; text-align:center; background:var(--slate-50); color:var(--ink);
+    font-weight:700; font-size:13.5px; padding:13px; border-radius:10px;
+    transition:background .15s;
+  }
+  .device-btn:hover{background:#fff;}
+
+  /* --- Section shell --- */
+  .section{padding:76px 0;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-kicker{font-family:var(--mono); font-size:11.5px; color:var(--teal-bright); letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;}
+  .section-title{font-family:var(--disp); font-weight:800; font-size:clamp(24px,3vw,32px); color:#fff; letter-spacing:-.01em;}
+  .section-sub{color:var(--slate-300); font-size:14.5px; margin-top:12px;}
+
+  /* Divisions grid */
+  .divisions{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media (max-width:980px){ .divisions{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .divisions{grid-template-columns:1fr;} }
+  .division-card{
+    border:1px solid var(--line); border-radius:14px; padding:24px;
+    background:rgba(148,163,184,.03);
+    transition:border-color .18s, transform .18s, background .18s;
+  }
+  .division-card:hover{border-color:rgba(56,189,248,.4); transform:translateY(-4px); background:rgba(56,189,248,.05);}
+  .division-num{font-family:var(--mono); font-size:11px; color:var(--slate-300); margin-bottom:16px;}
+  .division-card h4{font-family:var(--disp); font-weight:700; font-size:16.5px; color:#fff; margin-bottom:10px; line-height:1.25;}
+  .division-card p{font-size:13px; color:var(--slate-300);}
+
+  /* Turnkey band */
+  .turnkey{
+    background:linear-gradient(120deg, rgba(3,105,161,.14), rgba(13,148,136,.08));
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .turnkey-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  @media (max-width:900px){ .turnkey-grid{grid-template-columns:1fr;} }
+  .turnkey-list{list-style:none; margin-top:22px; display:flex; flex-direction:column; gap:16px;}
+  .turnkey-list li{display:flex; gap:12px; font-size:14px; color:var(--slate-100);}
+  .turnkey-list .ico{
+    flex-shrink:0; width:26px; height:26px; border-radius:7px;
+    background:rgba(45,212,191,.15); color:var(--teal-bright);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .blueprint-panel{
+    border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:#08121F;
+  }
+  .blueprint-panel .bp-head{
+    display:flex; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:11px; color:var(--slate-300);
+  }
+  .bp-body{padding:22px; font-family:var(--mono); font-size:12px; color:var(--teal-bright); line-height:2;}
+  .bp-body .dim{color:var(--slate-300);}
+
+  /* Featured products */
+  .product-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:980px){ .product-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .product-grid{grid-template-columns:1fr;} }
+  .product-card{
+    border:1px solid var(--line); border-radius:14px; padding:22px;
+    background:rgba(148,163,184,.03);
+  }
+  .product-card .badge{
+    font-family:var(--mono); font-size:10px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--emerald); border:1px solid rgba(16,185,129,.35); background:rgba(16,185,129,.08);
+    padding:4px 9px; border-radius:100px; display:inline-block; margin-bottom:14px;
+  }
+  .product-card h4{font-family:var(--disp); font-size:16px; font-weight:700; color:#fff; margin-bottom:4px;}
+  .product-card .model{font-family:var(--mono); font-size:11.5px; color:var(--slate-300); margin-bottom:14px;}
+  .product-card ul{list-style:none; font-size:12.5px; color:var(--slate-100); display:flex; flex-direction:column; gap:6px; margin-bottom:18px;}
+  .product-card ul li::before{content:"— "; color:var(--slate-300);}
+  .product-actions{display:flex; gap:8px;}
+  .chip-btn{
+    flex:1; text-align:center; font-size:12px; font-weight:600; padding:10px; border-radius:8px;
+    border:1px solid var(--line); color:var(--slate-100); transition:border-color .15s;
+  }
+  .chip-btn.solid{background:var(--primary); border-color:var(--primary); color:#fff;}
+  .chip-btn:hover{border-color:var(--teal-bright);}
+
+  /* Partners */
+  .partner-strip{
+    display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:34px 0;
+  }
+  .partner-strip span{
+    font-family:var(--disp); font-weight:700; font-size:14px; color:var(--slate-300);
+    letter-spacing:.02em; opacity:.8;
+  }
+
+  /* Why us */
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:900px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{padding:26px; border:1px solid var(--line); border-radius:14px; background:rgba(148,163,184,.03);}
+  .why-card .mark{
+    width:34px; height:34px; border-radius:9px; background:rgba(3,105,161,.18);
+    color:var(--primary-bright); display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-family:var(--disp); margin-bottom:16px; font-size:14px;
+  }
+  .why-card h4{font-family:var(--disp); font-size:15.5px; font-weight:700; color:#fff; margin-bottom:8px;}
+  .why-card p{font-size:13px; color:var(--slate-300);}
+
+  /* Contact / footer */
+  footer{background:#08121F; border-top:1px solid var(--line); padding-top:64px;}
+  .contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; padding-bottom:56px;}
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-info{display:flex; flex-direction:column; gap:18px; margin-top:26px;}
+  .contact-row{display:flex; gap:14px; font-size:13.5px; color:var(--slate-100);}
+  .contact-row .k{color:var(--slate-300); min-width:120px; font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; padding-top:2px;}
+  .rfq-card{border:1px solid var(--line); border-radius:16px; padding:28px; background:rgba(148,163,184,.03);}
+  .rfq-card h4{font-family:var(--disp); font-size:17px; font-weight:700; color:#fff; margin-bottom:6px;}
+  .rfq-card p{font-size:13px; color:var(--slate-300); margin-bottom:20px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:11.5px; color:var(--slate-300); margin-bottom:6px; font-family:var(--mono); text-transform:uppercase; letter-spacing:.04em;}
+  .field input, .field select{
+    width:100%; background:#0B1729; border:1px solid var(--line); border-radius:8px;
+    padding:11px 12px; color:#fff; font-size:13.5px; font-family:var(--body);
+  }
+  .field input:focus, .field select:focus{outline:2px solid var(--primary-bright); outline-offset:1px; border-color:transparent;}
+  .bottom-bar{border-top:1px solid var(--line); padding:22px 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--slate-300);}
+
+  ::selection{background:rgba(56,189,248,.3);}
+</style>
+</head>
+<body>
+
+  <!-- Top utility bar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div><span class="lead">⚡ A-ONE MEDICAL</span> — Leading Medical Equipment &amp; Turnkey Solutions Supplier, UAE &amp; MENA</div>
+      <div class="right">
+        <span>📞 +971-44-48-3032</span>
+        <span>💬 WhatsApp Support</span>
+        <span>🏢 Deira Showroom, Dubai</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-mark">A1</div>
+        <div class="brand-name">A-ONE <span>MEDICAL</span></div>
+      </div>
+      <div class="navlinks">
+        <a href="#divisions">Product Divisions</a>
+        <a href="#turnkey">Turnkey Solutions</a>
+        <a href="#products">Featured Products</a>
+        <a href="#why">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="cta-btn">Request B2B Quote</a>
+    </div>
+  </nav>
+
+  <!-- ECG signature strip -->
+  <div class="ecg-divider" aria-hidden="true">
+    <svg viewBox="0 0 800 60" preserveAspectRatio="none">
+      <polyline points="0,30 60,30 80,30 95,10 110,50 125,30 160,30 220,30 240,30 255,14 268,46 280,22 292,30 340,30 400,30
+                         420,30 440,30 455,10 470,50 485,30 520,30 580,30 600,30 615,14 628,46 640,22 652,30 700,30 760,30 780,30"
+                fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+    </svg>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="pulse-dot"></span>Live inventory across 250+ clinical SKUs</div>
+        <h1>Precision Medical Technology.<br><span class="accent">Elevated Patient Care.</span></h1>
+        <p class="lead">UAE's premier supplier of state-of-the-art diagnostic imaging, surgical instruments, ICU life support, and turnkey clinical installations — built for hospital, clinic, and laboratory procurement teams.</p>
+        <div class="btn-row">
+          <a href="#divisions" class="btn-primary">Explore Product Catalog</a>
+          <a href="#contact" class="btn-secondary">Request Bulk Quotation</a>
+        </div>
+        <div class="stat-strip">
+          <div><div class="num">250+</div><div class="lbl">High-precision medical products cataloged</div></div>
+          <div><div class="num">SonoScape</div><div class="lbl">Authorized UAE partner for Doppler ultrasound systems</div></div>
+          <div><div class="num">24/7</div><div class="lbl">Turnkey install, calibration &amp; maintenance support</div></div>
+        </div>
+      </div>
+
+      <div class="device-card">
+        <div class="device-tag">Official Partner</div>
+        <div class="device-kicker">Featured Diagnostic Unit</div>
+        <h3>SonoScape Performance Color Doppler System</h3>
+        <p>Category: Ultrasound Imaging &nbsp;·&nbsp; Model: P15 / P40 Elite — engineered for cardiology, obstetrics, and general radiology applications.</p>
+        <div class="spec-grid">
+          <div>High-density transducers</div>
+          <div>4D real-time imaging</div>
+          <div>MOH compliant</div>
+          <div>Full UAE warranty</div>
+        </div>
+        <a href="#contact" class="device-btn">Request Technical Datasheet &amp; Pricing</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Core Divisions -->
+  <section class="section" id="divisions">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Product Divisions</div>
+        <div class="section-title">Four clinical domains, one supplier</div>
+        <p class="section-sub">Every division is stocked, certified, and backed by on-ground biomedical technicians.</p>
+      </div>
+      <div class="divisions">
+        <div class="division-card">
+          <div class="division-num">DIV. 01</div>
+          <h4>Ultrasound &amp; Diagnostic Imaging</h4>
+          <p>Advanced color Doppler systems, 4D obstetric scanners, and portable point-of-care ultrasound units engineered for diagnostic certainty.</p>
+        </div>
+        <div class="division-card">
+          <div class="division-num">DIV. 02</div>
+          <h4>Surgical &amp; Operation Theater</h4>
+          <p>High-intensity surgical lights, motorized delivery beds, anesthesia workstations, and ergonomic ENT units.</p>
+        </div>
+        <div class="division-card">
+          <div class="division-num">DIV. 03</div>
+          <h4>Clinical Laboratory &amp; Diagnostics</h4>
+          <p>Fully automated chemistry analyzers, centrifuges, shaking water baths, and precision weighing scales.</p>
+        </div>
+        <div class="division-card">
+          <div class="division-num">DIV. 04</div>
+          <h4>ICU, Cardiology &amp; Respiratory</h4>
+          <p>Ventilators, CPAP units, multi-parameter patient monitors, 12-channel ECG machines, and AED defibrillators.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Turnkey -->
+  <section class="turnkey" id="turnkey">
+    <div class="wrap section">
+      <div class="turnkey-grid">
+        <div>
+          <div class="section-kicker">Turnkey Solutions</div>
+          <div class="section-title">From single-day surgery centers to full hospital wings</div>
+          <p class="section-sub">We plan, procure, install, and calibrate — so your facility opens on schedule and stays compliant.</p>
+          <ul class="turnkey-list">
+            <li><span class="ico">✓</span>Facility layout &amp; equipment planning aligned to UAE MOH requirements</li>
+            <li><span class="ico">✓</span>Procurement, delivery, and installation of full operating theaters and ICU wings</li>
+            <li><span class="ico">✓</span>On-ground biomedical technicians for calibration and ongoing maintenance</li>
+          </ul>
+        </div>
+        <div class="blueprint-panel">
+          <div class="bp-head"><span>PROJECT_SPEC.LOG</span><span>REV 04</span></div>
+          <div class="bp-body">
+            <div><span class="dim">SCOPE</span>&nbsp;&nbsp;Operating Theater — Turnkey Fitout</div>
+            <div><span class="dim">DIVISIONS</span>&nbsp;&nbsp;Surgical · ICU · Diagnostic Imaging</div>
+            <div><span class="dim">COMPLIANCE</span>&nbsp;&nbsp;FDA / CE / UAE MOH</div>
+            <div><span class="dim">SUPPORT</span>&nbsp;&nbsp;Install → Calibration → 24/7 Service</div>
+            <div><span class="dim">STATUS</span>&nbsp;&nbsp;Ready for RFQ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured products -->
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Featured Products</div>
+        <div class="section-title">Ready to spec, ready to ship</div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <span class="badge">In stock</span>
+          <h4>SonoScape Color Doppler System</h4>
+          <div class="model">Ultrasound Imaging · Model P15 / P40 Elite</div>
+          <ul>
+            <li>High-density single-crystal transducers</li>
+            <li>Real-time 3D/4D obstetric &amp; cardiology software</li>
+            <li>Ergonomic touch-panel control console</li>
+          </ul>
+          <div class="product-actions">
+            <a href="#contact" class="chip-btn">Request Specs</a>
+            <a href="#contact" class="chip-btn solid">Get B2B Quote</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <span class="badge">Warranty included</span>
+          <h4>Multi-Parameter Patient Monitor</h4>
+          <div class="model">ICU &amp; Cardiology · Bedside Series</div>
+          <ul>
+            <li>ECG, SpO₂, NIBP, and respiration tracking</li>
+            <li>12.1" high-visibility touchscreen display</li>
+            <li>Central station networking ready</li>
+          </ul>
+          <div class="product-actions">
+            <a href="#contact" class="chip-btn">Request Specs</a>
+            <a href="#contact" class="chip-btn solid">Get B2B Quote</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <span class="badge">FDA approved</span>
+          <h4>Automated Chemistry Analyzer</h4>
+          <div class="model">Laboratory Diagnostics · Bench Series</div>
+          <ul>
+            <li>Random-access biochemistry testing</li>
+            <li>High-throughput sample processing</li>
+            <li>Compact footprint for space-limited labs</li>
+          </ul>
+          <div class="product-actions">
+            <a href="#contact" class="chip-btn">Request Specs</a>
+            <a href="#contact" class="chip-btn solid">Get B2B Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand partnerships -->
+  <div class="wrap">
+    <div class="partner-strip">
+      <span>SONOSCAPE</span>
+      <span>BELSE</span>
+      <span>MINDRAY</span>
+      <span>DRÄGER</span>
+      <span>NIHON KOHDEN</span>
+      <span>PHILIPS HEALTHCARE</span>
+    </div>
+  </div>
+
+  <!-- Why us -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Why A-One Medical</div>
+        <div class="section-title">Compliance, delivery, and support in one place</div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="mark">✓</div>
+          <h4>Uncompromising Compliance</h4>
+          <p>All equipment meets international FDA/CE standards and UAE Ministry of Health requirements.</p>
+        </div>
+        <div class="why-card">
+          <div class="mark">⌂</div>
+          <h4>Turnkey Facility Setup</h4>
+          <p>From single-day surgery centers to comprehensive hospital wing deployments.</p>
+        </div>
+        <div class="why-card">
+          <div class="mark">↻</div>
+          <h4>Rapid Maintenance &amp; After-Sales</h4>
+          <p>On-ground biomedical technicians providing installation, calibration, and 24/7 technical support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / RFQ -->
+  <footer id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="section-kicker">Contact &amp; Location</div>
+        <div class="section-title">Talk to an equipment specialist</div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="k">Showroom</span><span>Shop #02, Al Fairouz Building, Old Maktoum Hospital Road, Deira, Dubai, UAE</span></div>
+          <div class="contact-row"><span class="k">Landline</span><span>+971-44-48-3032</span></div>
+          <div class="contact-row"><span class="k">Mobile / WhatsApp</span><span>+971-524-02-4070</span></div>
+          <div class="contact-row"><span class="k">Email</span><span>info@aonemedical.ae</span></div>
+          <div class="contact-row"><span class="k">Hours</span><span>Monday – Saturday, 09:00 AM – 09:00 PM (Sunday closed)</span></div>
+        </div>
+      </div>
+
+      <div class="rfq-card">
+        <h4>Request a B2B Quote</h4>
+        <p>Tell us what your facility needs — a specialist will follow up with pricing and lead times.</p>
+        <div class="field"><label>Facility / Company Name</label><input type="text" placeholder="e.g. Al Noor Medical Center"></div>
+        <div class="field"><label>Product Division</label>
+          <select>
+            <option>Ultrasound &amp; Diagnostic Imaging</option>
+            <option>Surgical &amp; Operation Theater</option>
+            <option>Clinical Laboratory &amp; Diagnostics</option>
+            <option>ICU, Cardiology &amp; Respiratory</option>
+            <option>Turnkey Project</option>
+          </select>
+        </div>
+        <div class="field"><label>Email or WhatsApp</label><input type="text" placeholder="How should we reach you?"></div>
+        <a href="#" class="btn-primary" style="display:block; text-align:center;">Submit Request</a>
+      </div>
+    </div>
+
+    <div class="wrap bottom-bar">
+      <span>© 2026 A-One Medical Equipment L.L.C. — Deira, Dubai, UAE.</span>
+      <span>Authorized SonoScape Ultrasound Partner · FDA / CE / MOH Compliant Supply</span>
+    </div>
+  </footer>
+
+</body>
+</html>
